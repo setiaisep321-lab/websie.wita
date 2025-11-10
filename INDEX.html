@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Untukmu</title>
+    
+    <!-- Google Fonts: Parisienne & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Global Styles --- */
+        :root {
+            --deep-red: #8B0000;
+            --soft-pink: #FFC0CB;
+            --cream: #FAF0E6;
+            --gold: #FFD700;
+            --text-dark: #333;
+            --font-heading: 'Parisienne', cursive;
+            --font-body: 'Lora', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(to bottom, var(--cream), #fff);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Floating Petals Background --- */
+        .petals-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .petal {
+            position: absolute;
+            background: var(--soft-pink);
+            border-radius: 150% 0 150% 0;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--deep-red);
+            font-weight: 400;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: 6rem;
+            margin-bottom: 20px;
+        }
+        .hero .typing-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-dark);
+            min-height: 40px;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* --- Reasons Section --- */
+        .reasons {
+            padding: 80px 0;
+            background-color: rgba(255, 192, 203, 0.1);
+        }
+        .section-title {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .reason-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--deep-red);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .reason-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        .reason-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .reason-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* --- Memories Gallery Section --- */
+        .memories {
+            padding: 80px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 0, 0, 0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* --- Love Letter Section --- */
+        .love-letter {
+            padding: 80px 0;
+            background-color: rgba(139, 0, 0, 0.05);
+        }
+        .letter-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .letter-content::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 20px;
+            background: var(--deep-red);
+            border-radius: 10px 10px 0 0;
+        }
+        .letter-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            font-style: italic;
+            text-align: justify;
+        }
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+        }
+        .letter-signature h3 {
+            font-size: 2.5rem;
+            color: var(--deep-red);
+        }
+        .letter-signature p {
+            font-size: 1rem;
+            font-style: normal;
+            color: var(--text-dark);
+        }
+
+        /* --- Final Promise Section --- */
+        .promise {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .promise h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .promise p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .section-title { font-size: 2.5rem; }
+            .letter-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Petals Background -->
+    <div class="petals-container" id="petals-container"></div>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Aku Sayang WITA💓</h1>
+            <p class="typing-text"></p>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down" style="font-size: 2rem; color: var(--deep-red);"></i>
+            </div>
+        </section>
+
+        <section id="reasons" class="reasons">
+            <div class="container">
+                <h2 class="section-title reveal">Beberapa Alasannya...</h2>
+                <div class="reasons-grid">
+                    <div class="reason-card reveal">
+                        <h3>Caramu Tersenyum</h3>
+                        <p>Selalu berhasil membuat hari-hariku yang biasa saja terasa luar biasa. Senyummu adalah penyemangat terbesarku.</p>
+                    </div>
+                    <div class="reason-card reveal">
+                        <h3>Dengar Tutur Katamu</h3>
+                        <p>Bahkan saat membicarakan hal-hal sepele, suaramu adalah melodi terindah yang lebih suka aku dengar.</p>
+                    </div>
+                    <div class="reason-card reveal">
+                        <h3>Ketulusan Hatimu</h3>
+                        <p>Kamu melihat dunia dengan hati yang baik, dan itu mengajarkanku untuk menjadi orang yang lebih baik setiap hari.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="memories" class="memories">
+            <div class="container">
+                <h2 class="section-title reveal">Kenangan Manis Kita</h2>
+                <div class="gallery-grid">
+                    <!-- GANTI DENGAN FOTO-FOTO MESRA KALIAN -->
+                   <!-- GANTI SALAH SATU ITEM GALERI DENGAN INI -->
+<div class="gallery-item reveal">
+    <!-- GANTI 'LINK_VIDEO_KAMU.mp4' DENGAN LINK VIDEO ASLI -->
+    <video width="100%" height="100%" controls autoplay muted loop style="border-radius: 10px; object-fit: cover;">
+        <source src="c:\Users\setia\OneDrive\사진\Saved Pictures\vidioberdua.mp4" type="video/mp4">
+        Browser kamu tidak mendukung video.
+    </video>
+</div>
+                   <video width="100%" height="100%" controls autoplay muted loop style="border-radius: 10px; object-fit: cover;">
+        <source src="c:\Users\setia\OneDrive\사진\Saved Pictures\vidiowita.mp4" type="video/mp4">
+        Browser kamu tidak mendukung video.
+    </video>
+</div>
+                    <div class="gallery-item reveal">
+                        <img src="c:\Users\setia\OneDrive\사진\Saved Pictures\BERDUA.jpg" alt="Kenangan 3">
+                        <div class="gallery-overlay">Tawa Kita Berdua</div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="c:\Users\setia\OneDrive\사진\Saved Pictures\BERDUA1.jpg" alt="Kenangan 4">
+                        <div class="gallery-overlay">Saat Itu...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="letter" class="love-letter">
+            <div class="container">
+                <h2 class="section-title reveal">Sebuah Surat Kecil</h2>
+                <div class="letter-content reveal">
+                    <p>
+                        Untukmu, yang selalu ada di setiap doa dan setiap detak jantungku. Menuliskan ini rasanya tidak akan pernah cukup untuk menggambarkan betapa besar rasa sayang ini. Tapi aku akan coba.
+                    </p>
+                    <p>
+                        Aku sayang kamu bukan hanya saat kamu tersenyum, tapi juga saat kamu marah, saat kamu sedih, dan saat kamu merasa semua sulit. Aku sayang kamu apa adanya, dengan semua kekurangan dan kelebihan yang membuatmu begitu sempurna di mataku.
+                    </p>
+                    <p>
+                        Terima kasih sudah menjadi warna dalam hidupku yang sebelumnya hitam putih. Bersamamu, aku belajar arti dari sebenarnya bahagia. Dan aku berharap, aku bisa menjadi alasan bahagiamu, selamanya.
+                    </p>
+                    <div class="letter-signature">
+                        <h3>Dengan Cinta,</h3>
+                        <p>(ISEP SETIA PERMANA)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="promise" class="promise">
+            <div class="container">
+                <h2 class="reveal">Dan Aku Berjanji...</h2>
+                <p class="reveal">
+                    ...untuk selalu menjaga hatimu, untuk menjadi tempat bersandarmu yang paling nyaman, dan untuk terus mencintaimu di setiap kesempatan, sampai maut memisahkan kita.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Create Floating Petals ---
+            const petalsContainer = document.getElementById('petals-container');
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.width = Math.random() * 15 + 10 + 'px';
+                petal.style.height = petal.style.width;
+                petal.style.animationDuration = Math.random() * 5 + 10 + 's';
+                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                petalsContainer.appendChild(petal);
+
+                setTimeout(() => { petal.remove(); }, 15000);
+            }
+            setInterval(createPetal, 800);
+
+            // --- Typing Effect for Hero Tagline ---
+            const taglineElement = document.querySelector('.typing-text');
+            const taglines = [
+                "...lebih dari kata-kata bisa jelaskan.",
+                "...di setiap tarikan nafasku.",
+                "...selalu, selamanya.",
+                "...dan hanya padamu."
+            ];
+            let lineIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+
+            function typeLine() {
+                const currentLine = taglines[lineIndex];
+                
+                if (isDeleting) {
+                    taglineElement.textContent = currentLine.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50;
+                } else {
+                    taglineElement.textContent = currentLine.substring(0, charIndex + 1);
+                    charIndex++;
+                    typingSpeed = 100;
+                }
+
+                if (!isDeleting && charIndex === currentLine.length) {
+                    isDeleting = true;
+                    typingSpeed = 2000;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    lineIndex = (lineIndex + 1) % taglines.length;
+                    typingSpeed = 500;
+                }
+
+                setTimeout(typeLine, typingSpeed);
+            }
+            typeLine();
+
+            // --- Scroll Reveal Animation ---
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                reveals.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+
+        });
+    </script>
+</body>
+</html>
